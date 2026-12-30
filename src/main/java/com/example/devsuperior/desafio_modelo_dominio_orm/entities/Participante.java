@@ -12,7 +12,7 @@ public class Participante {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String name;
+    private String nome;
 
     @Column(unique = true)
     private String email;
@@ -21,9 +21,9 @@ public class Participante {
     private Set<Atividade> atividades = new HashSet<>();
 
     public Participante(){}
-    public Participante(Long id, String name, String email) {
+    public Participante(Long id, String nome, String email) {
         this.id = id;
-        this.name = name;
+        this.nome = nome;
         this.email = email;
     }
 
@@ -35,12 +35,12 @@ public class Participante {
         this.id = id;
     }
 
-    public String getName() {
-        return name;
+    public String getnome() {
+        return nome;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setnome(String nome) {
+        this.nome = nome;
     }
 
     public String getEmail() {
