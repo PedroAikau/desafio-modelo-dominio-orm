@@ -2,6 +2,8 @@ package com.example.devsuperior.desafio_modelo_dominio_orm.entities;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 @Entity
@@ -20,6 +22,9 @@ public class Atividade {
     @ManyToOne
     @JoinColumn(name = "categoria_id")
     private Categoria categoria;
+
+    @OneToMany(mappedBy = "atividade")
+    private List<Bloco> blocos = new ArrayList<>();
 
     public Atividade(){}
     public Atividade(Long id, String nome, String descricao, Double preco) {
@@ -71,6 +76,15 @@ public class Atividade {
         if (categoria != null && !categoria.getAtividades().contains(this)) {
             categoria.getAtividades().add(this);
         }
+    }
+
+    public List<Bloco> getBlocos() {
+        return blocos;
+    }
+
+    public void addBloco(Bloco bloco) {
+        this.blocos.add(bloco);
+        bloco.setAtividade(this);
     }
 
     @Override
